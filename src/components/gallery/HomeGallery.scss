@@ -1,0 +1,236 @@
+@use '../../styles/abstracts' as *;
+
+.home-gallery {
+  padding: 100px 8%;
+  background: white;
+
+  @media (min-width: 1600px) { padding: 120px 12%; }
+  @media (max-width: 768px)  { padding: 60px 5%; }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 50px;
+
+    p {
+      color: #666;
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .section-title { margin-bottom: 14px; }
+  }
+
+  &__tag {
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba($accent-color, 0.1);
+    color: $primary-color;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  // Mosaïque : certaines tuiles occupent deux cases pour rythmer la grille
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    grid-auto-flow: dense;
+    gap: 14px;
+
+    @media (max-width: 1100px) { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 180px; }
+    @media (max-width: 768px)  { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 10px; }
+  }
+
+  &__item {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    padding: 0;
+    border-radius: 16px;
+    background: $bg-light;
+    cursor: pointer;
+    @include focus-ring;
+
+    &:nth-child(7n + 1) { grid-column: span 2; grid-row: span 2; }
+    &:nth-child(7n + 5) { grid-row: span 2; }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:hover img,
+    &:focus-visible img { transform: scale(1.06); }
+
+    &:hover .home-gallery__overlay,
+    &:focus-visible .home-gallery__overlay { opacity: 1; }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px;
+    text-align: left;
+    background: linear-gradient(to top, rgba($dark-color, 0.88) 0%, rgba($dark-color, 0.2) 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    // Sans survol (tactile) : légende toujours visible
+    @media (hover: none) { opacity: 1; }
+  }
+
+  &__cat {
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: $accent-color;
+    color: $dark-color;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  &__title {
+    color: white;
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.3;
+
+    @media (max-width: 768px) { font-size: 0.8rem; }
+  }
+
+  &__zoom {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: white;
+    font-size: 1.2rem;
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 44px;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border-radius: 50px;
+    background: $primary-color;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    transition: $transition;
+    @include focus-ring;
+
+    &:hover { background: $secondary-color; transform: translateY(-2px); }
+  }
+}
+
+// ── Visionneuse plein écran ───────────────────────────────────────────────
+.home-gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+
+  &__figure {
+    margin: 0;
+    max-width: 1000px;
+    width: 100%;
+
+    img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+    }
+
+    figcaption {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      color: white;
+
+      span {
+        padding: 3px 10px;
+        border-radius: 50px;
+        background: $accent-color;
+        color: $dark-color;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      em { margin-left: auto; font-style: normal; opacity: 0.7; font-size: 0.85rem; }
+    }
+  }
+
+  &__close,
+  &__nav {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+    @include focus-ring;
+
+    &:hover { background: rgba(255, 255, 255, 0.25); }
+  }
+
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+
+  &__nav {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+
+    // Sur mobile, flèches superposées en bas de l'écran
+    @media (max-width: 768px) {
+      position: absolute;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+
+      &--prev { left: calc(50% - 56px); }
+      &--next { right: calc(50% - 56px); }
+    }
+  }
+}

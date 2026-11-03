@@ -46,8 +46,8 @@ export const routes = [
   {
     path: '/membres',
     component: lazy(() => import('../pages/membres/MembresPage')),
-    title: 'Devenir membre ou partenaire',
-    description: 'Adhérez à l\'IAC en tant que membre individuel ou devenez partenaire entreprise.',
+    title: 'Rejoindre la communauté ou devenir partenaire',
+    description: 'Rejoignez gratuitement la communauté IA Cameroun sur WhatsApp ou devenez partenaire entreprise de l\'IAC.',
   },
   {
     path: '/jcia/2025',

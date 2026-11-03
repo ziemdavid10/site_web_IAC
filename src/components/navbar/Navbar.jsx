@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { LuChevronDown, LuArrowUpRight, LuTrophy, LuSprout } from 'react-icons/lu';
-import { JCIA_OFFICIAL_URL, NEXT_JCIA } from '../../config/site';
+import { FaWhatsapp } from 'react-icons/fa';
+import {
+  JCIA_OFFICIAL_URL, NEXT_JCIA, WHATSAPP_COMMUNITY_URL, COMMUNITY_CTA_LABEL,
+} from '../../config/site';
 import './Navbar.scss';
 
 const navLinks = [
@@ -210,7 +213,6 @@ const MobileGroup = ({ link, isActive, onNavigate, variants }) => {
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -258,15 +260,17 @@ const Navbar = () => {
               </li>
             )))}
           </ul>
-          <motion.button
-            type="button"
+          <motion.a
+            href={WHATSAPP_COMMUNITY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(0, 210, 255, 0.4)' }}
             whileTap={{ scale: 0.95 }}
             className="btn-membership"
-            onClick={() => navigate('/membres')}
           >
-            Devenir Membre
-          </motion.button>
+            <FaWhatsapp aria-hidden className="btn-membership__icon" />
+            {COMMUNITY_CTA_LABEL}
+          </motion.a>
         </div>
 
         <button
@@ -319,13 +323,15 @@ const Navbar = () => {
                   </motion.li>
                 )))}
                 <motion.li variants={linkVariants} className="mobile-btn-container">
-                  <NavLink
-                    to="/membres"
+                  <a
+                    href={WHATSAPP_COMMUNITY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn-membership-mobile"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Devenir Membre
-                  </NavLink>
+                    <FaWhatsapp aria-hidden /> {COMMUNITY_CTA_LABEL}
+                  </a>
                 </motion.li>
               </ul>
             </motion.div>

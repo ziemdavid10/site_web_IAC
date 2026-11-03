@@ -144,8 +144,14 @@
     }
 
     .btn-join {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
       padding: 16px;
+      text-decoration: none;
+      text-align: center;
       border-radius: 14px;
       background: var(--plan-color, $primary-color);
       color: white;

@@ -12,39 +12,8 @@ import {
 } from 'react-icons/lu';
 import { motion, AnimatePresence } from 'framer-motion';
 
-
+import { mediaGallery } from '../../data/mediaGallery';
 import './News.scss';
-
-
-
-const mediaGallery = [
-  { img: '/Nouveau_média/canal2-iac.jpg.jpeg', title: 'Canal 2 à l\'IAC', category: 'Médias' },
-  { img: '/Nouveau_média/interview-fred-ngaba-crtv.jpg.jpeg', title: 'Interview Dr Fred NGABA — CRTV', category: 'Médias' },
-  { img: '/Nouveau_média/conference-ia.jpg.jpeg', title: 'Conférence sur l\'IA', category: 'Événements' },
-  { img: '/Nouveau_média/conference-universite-catholique.jpg.jpeg', title: 'Conférence à l\'Université Catholique', category: 'Événements' },
-  { img: '/Nouveau_média/dastudy.jpg.jpeg', title: 'Présentation Dastudy', category: 'Innovation' },
-  { img: '/Nouveau_média/iac-union-europeenne.jpg.jpeg', title: 'IAC & Union Européenne', category: 'Partenariats' },
-  { img: '/Nouveau_média/visite-pnud-iac.jpg.jpeg', title: 'Visite du PNUD à l\'IAC', category: 'Partenariats' },
-  { img: '/Nouveau_média/expertise-france-iac.jpg.jpeg', title: 'Mission Expertise France — IAC', category: 'Partenariats' },
-  { img: '/Nouveau_média/iac-universite-douala.jpg.jpeg', title: 'IAC & Université de Douala', category: 'Académique' },
-  { img: '/Nouveau_média/iac-iric.jpg.jpeg', title: 'IAC à l\'IRIC', category: 'Académique' },
-  { img: '/Nouveau_média/iac-salem-hightech.jpg.jpeg', title: 'IAC & Salem High Tech', category: 'Académique' },
-  { img: '/Nouveau_média/ransome-bawack-asmac.jpg.jpeg', title: 'Prof. Ransome BAWACK à l\'ASMAC', category: 'Académique' },
-  { img: '/Nouveau_média/gain-riyad.jpg.jpeg', title: 'Assemblée GAIN — Riyad', category: 'International' },
-  { img: '/Nouveau_média/gain-riyad-2.jpg.jpeg', title: 'Assemblée GAIN — Riyad (2)', category: 'International' },
-  { img: '/Nouveau_média/journees-africaines-ie.jpg.jpeg', title: '7e Journées Africaines de l\'IE', category: 'International' },
-  { img: '/Nouveau_média/evaluation-ia-cameroun.jpg.jpeg', title: 'Évaluation préparation IA — Cameroun', category: 'Gouvernance' },
-  { img: '/Nouveau_média/iac-advanced-it.jpg.jpeg', title: 'Partenariat IAC & Advanced-IT Group', category: 'Partenariats' },
-  { img: '/Nouveau_média/guillaume-soto-iac.jpg.jpeg', title: 'M. Guillaume SOTO à l\'IAC', category: 'Partenariats' },
-  { img: '/Nouveau_média/visite-satguru-iac.jpg.jpeg', title: 'Visite Satguru Travel à l\'IAC', category: 'Partenariats' },
-  { img: '/Nouveau_média/brainstorming-iac.jpg.jpeg', title: 'Session de brainstorming IAC', category: 'Interne' },
-  { img: '/Nouveau_média/ia-etudiant.jpg.jpeg', title: 'L\'IA et l\'Étudiant', category: 'Événements' },
-  { img: '/Nouveau_média/ia-donnees.jpg.jpeg', title: 'IA & Données', category: 'Événements' },
-  { img: '/Nouveau_média/ia-industrie-medias.jpg.jpeg', title: 'IA & Industrie des Médias', category: 'Événements' },
-  { img: '/Nouveau_média/universite-douala-ia.jpg.jpeg', title: 'Université de Douala & IA', category: 'Académique' },
-  { img: '/Nouveau_média/cameroun-connecte.jpg.jpeg', title: 'Le Cameroun se connecte', category: 'Gouvernance' },
-  { img: '/Nouveau_média/iac-conia.jpg.jpeg', title: 'IAC & CONIA', category: 'Gouvernance' },
-];
 
 const categories = ['Tous', 'Médias', 'Événements', 'Partenariats', 'Académique', 'International', 'Gouvernance', 'Innovation', 'Interne'];
 

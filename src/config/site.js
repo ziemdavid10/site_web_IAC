@@ -1,6 +1,10 @@
 // Constantes partagées du site IAC : à modifier ici uniquement.
 export const JCIA_OFFICIAL_URL = 'https://www.jciacm.com';
 
+// Groupe WhatsApp de la communauté IA Cameroun (bouton « Rejoindre la communauté »)
+export const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/LvSIFIgfSthIciLZWVCJlF';
+export const COMMUNITY_CTA_LABEL = 'Rejoindre la communauté IA Cameroun';
+
 // Prochaine édition des JCIA — utilisée par tous les décomptes et bandeaux.
 // Les heures sont exprimées à l'heure du Cameroun (UTC+01:00).
 export const NEXT_JCIA = {

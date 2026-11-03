@@ -1,6 +1,7 @@
 import { Element } from 'react-scroll';
 import Hero from '../../components/hero/Hero';
 import PhotoSlider from '../../components/parallax/PhotoSlider';
+import HomeGallery from '../../components/gallery/HomeGallery';
 import Partners from '../../components/partners/Partners';
 
 const parallaxSections = [
@@ -33,6 +34,9 @@ const HomePage = () => (
     </Element>
     <PhotoSlider {...parallaxSections[0]} />
     <PhotoSlider {...parallaxSections[1]} />
+    <Element name="gallery">
+      <HomeGallery />
+    </Element>
     <Element name="partners">
       <Partners />
     </Element>

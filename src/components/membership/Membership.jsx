@@ -1,29 +1,26 @@
-import { useState } from 'react';
-import { LuBuilding2 as BuildingIcon, LuUser as PersonIcon, LuStar, LuCheck, LuIdCard } from 'react-icons/lu';
+import { LuBuilding2 as BuildingIcon, LuUser as PersonIcon, LuStar, LuCheck } from 'react-icons/lu';
+import { FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
-import Modal from '../ui/Modal';
-import MembershipForm from './MembershipForm';
+import { WHATSAPP_COMMUNITY_URL, COMMUNITY_CTA_LABEL } from '../../config/site';
 import './Membership.scss';
 
 const plans = [
   {
-    name: 'Membre Individuel',
-    price: '10 000',
-    period: 'FCFA / an',
+    name: 'Communauté IA Cameroun',
+    price: 'Gratuit',
+    period: 'Groupe WhatsApp ouvert à tous',
     icon: PersonIcon,
     color: '#00d2ff',
     audience: 'Étudiants, chercheurs, professionnels, entrepreneurs',
     benefits: [
-      'Accès aux réseaux d\'experts nationaux et internationaux',
-      'Participation aux projets de co-innovation IAC',
-      'Tarifs préférentiels sur toutes les formations',
-      'Droit de vote à l\'Assemblée Générale annuelle',
-      'Accès aux ressources et publications exclusives',
-      'Invitation aux événements et conférences IAC',
-      'Certificat de membre officiel IAC',
+      'Échanges avec les passionnés et experts de l\'IA au Cameroun',
+      'Actualités de l\'IAC et de l\'écosystème IA en temps réel',
+      'Annonces des événements, conférences et JCIA',
+      'Informations sur les formations, stages et appels à projets',
+      'Partage de ressources et d\'opportunités entre membres',
     ],
-    cta: 'Devenir Membre',
-    action: 'join',
+    cta: COMMUNITY_CTA_LABEL,
+    action: 'community',
   },
   {
     name: 'Membre Entreprise',
@@ -34,7 +31,7 @@ const plans = [
     featured: true,
     audience: 'PME, grandes entreprises, institutions publiques',
     benefits: [
-      'Tout ce qui est inclus dans le plan individuel',
+      'Tout ce qu\'offre la communauté IA Cameroun',
       'Visibilité sur le site et les supports IAC',
       'Accès prioritaire aux talents et stagiaires IAC',
       'Participation aux comités de pilotage stratégiques',
@@ -48,19 +45,12 @@ const plans = [
   },
 ];
 
-const Membership = () => {
-  const [open, setOpen] = useState(false);
+// Plan entreprise → formulaire de partenariat (le plan individuel est un lien WhatsApp)
+const scrollToPartnership = () => {
+  document.getElementById('partenariat')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
-  // Plan individuel → formulaire d'adhésion ; plan entreprise → formulaire de partenariat
-  const handleCta = (plan) => {
-    if (plan.action === 'partner') {
-      document.getElementById('partenariat')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      setOpen(true);
-    }
-  };
-
-  return (
+const Membership = () => (
   <section className="membership-section">
     <motion.div
       className="membership-section__header"
@@ -69,7 +59,7 @@ const Membership = () => {
       viewport={{ once: true }}
     >
       <span className="membership-tag">Rejoignez-nous</span>
-      <h2 className="section-title" style={{ color: 'white' }}>Devenir Membre IAC</h2>
+      <h2 className="section-title" style={{ color: 'white' }}>{COMMUNITY_CTA_LABEL}</h2>
       <p>Intégrez le premier réseau national dédié à l'Intelligence Artificielle au Cameroun.</p>
     </motion.div>
 
@@ -106,13 +96,19 @@ const Membership = () => {
               ))}
             </ul>
 
-            <button type="button" className="btn-join" onClick={() => handleCta(plan)}>
-              {plan.cta}
-            </button>
+            {plan.action === 'community' ? (
+              <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="btn-join">
+                <FaWhatsapp aria-hidden /> {plan.cta}
+              </a>
+            ) : (
+              <button type="button" className="btn-join" onClick={scrollToPartnership}>
+                {plan.cta}
+              </button>
+            )}
 
             {i === 0 && (
               <p className="footer-note">
-                * Reçu délivré après versement en une tranche unique.<br />
+                Accès libre et gratuit via WhatsApp.<br />
                 Contact : <strong>699 089 937</strong> | contact@iacameroun.com
               </p>
             )}
@@ -120,18 +116,7 @@ const Membership = () => {
         </motion.div>
       ))}
     </div>
-
-    <Modal
-      open={open}
-      onClose={() => setOpen(false)}
-      title="Adhésion — Membre individuel"
-      subtitle="Rejoignez le premier réseau national dédié à l'IA au Cameroun."
-      icon={LuIdCard}
-    >
-      <MembershipForm />
-    </Modal>
   </section>
-  );
-};
+);
 
 export default Membership;
