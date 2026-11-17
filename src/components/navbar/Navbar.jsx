@@ -14,7 +14,7 @@ const navLinks = [
   { name: 'Services', to: '/services' },
   { name: 'Écosystème', to: '/ecosysteme' },
   { name: 'Actualités', to: '/actualites' },
-  { name: 'Carrières', to: '/carrieres' },
+  { name: 'Catalogue national', to: '/catalogue-national' },
   {
     name: 'JCIA',
     base: '/jcia',

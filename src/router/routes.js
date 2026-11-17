@@ -38,10 +38,10 @@ export const routes = [
     description: 'Galerie photo, faits marquants et agenda des activités d\'Intelligence Artificielle Cameroun.',
   },
   {
-    path: '/carrieres',
-    component: lazy(() => import('../pages/carrieres/CarrieresPage')),
-    title: 'Carrières & stages',
-    description: 'Rejoignez l\'IAC : offres de stage, appels à projets et candidatures spontanées.',
+    path: '/catalogue-national',
+    component: lazy(() => import('../pages/catalogue/CataloguePage')),
+    title: 'Catalogue national des acteurs de l\'IA — Appel à candidatures',
+    description: 'Appel à candidatures gratuit pour figurer dans l\'annuaire des experts et acteurs camerounais de l\'IA, au Cameroun et dans la diaspora. Clôture le 28 février 2027.',
   },
   {
     path: '/membres',
@@ -90,4 +90,5 @@ export const routes = [
 // Anciennes adresses conservées pour ne pas casser les liens existants
 export const redirects = [
   { from: '/jcia', to: '/jcia/2025' },
+  { from: '/carrieres', to: '/catalogue-national' },
 ];

@@ -13,7 +13,7 @@ const navLinks = [
   { label: 'Formations', to: '/services' },
   { label: 'Écosystème IA', to: '/ecosysteme' },
   { label: 'Actualités', to: '/actualites' },
-  { label: 'Carrières', to: '/carrieres' },
+  { label: 'Catalogue national', to: '/catalogue-national' },
   { label: 'Membres & partenaires', to: '/membres' },
   { label: 'JCIA 2025', to: '/jcia/2025' },
   { label: 'JCIA 2023', to: '/jcia/2023' },
