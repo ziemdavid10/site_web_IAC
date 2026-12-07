@@ -1,6 +1,14 @@
 // Photos des activités IAC (public/Nouveau_média) — partagées par la galerie
 // de l'accueil et la page Actualités. Ajouter une photo ici suffit.
 export const mediaGallery = [
+  // À la une — Accord de collaboration stratégique GAIGI × CAIPI, Genève, 9 juillet 2026
+  { img: '/Nouveau_média/accord-gaigi-caipi-photo-officielle.jpg', title: 'Accord de collaboration stratégique GAIGI × CAIPI — Genève', category: 'Partenariats' },
+  { img: '/Nouveau_média/accord-gaigi-caipi-signature.jpg', title: 'Signature de l\'accord GAIGI × CAIPI', category: 'Partenariats' },
+  { img: '/Nouveau_média/accord-gaigi-caipi-ecran.jpg', title: 'Accord GAIGI × CAIPI — 9 juillet 2026, Genève', category: 'Partenariats' },
+  { img: '/Nouveau_média/accord-gaigi-caipi-poignee-de-main.jpg', title: 'Poignée de main GAIGI × CAIPI', category: 'Partenariats' },
+  { img: '/Nouveau_média/accord-gaigi-caipi-poignee-de-main-2.jpg', title: 'Accord GAIGI × CAIPI — échange entre les signataires', category: 'Partenariats' },
+  { img: '/Nouveau_média/accord-gaigi-caipi-poignee-de-main-3.jpg', title: 'Accord GAIGI × CAIPI — après la signature', category: 'Partenariats' },
+  { img: '/Nouveau_média/ai-for-good-geneve-2026.jpg', title: 'Sommet mondial AI for Good de l\'UIT — Genève 2026', category: 'International' },
   { img: '/Nouveau_média/canal2-iac.jpg.jpeg', title: 'Canal 2 à l\'IAC', category: 'Médias' },
   { img: '/Nouveau_média/interview-fred-ngaba-crtv.jpg.jpeg', title: 'Interview Dr Fred NGABA — CRTV', category: 'Médias' },
   { img: '/Nouveau_média/conference-ia.jpg.jpeg', title: 'Conférence sur l\'IA', category: 'Événements' },

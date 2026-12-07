@@ -19,6 +19,13 @@ const categories = ['Tous', 'Médias', 'Événements', 'Partenariats', 'Académi
 
 const newsHighlights = [
   {
+    icon: HandshakeIcon,
+    title: 'Accord de collaboration stratégique avec GAIGI',
+    desc: 'Le 9 juillet 2026 à Genève, en marge du sommet mondial AI for Good de l\'UIT, le CAIPI et le Geneva AI Governance Institute (GAIGI) ont signé un accord de collaboration stratégique sur la gouvernance de l\'IA.',
+    date: 'Juillet 2026',
+    category: 'Partenariats',
+  },
+  {
     icon: TvIcon,
     title: 'Passage sur Canal 2 & CRTV',
     desc: 'Le Dr Fred NGABA et les membres de l\'IAC ont été interviewés par les grandes chaînes nationales pour présenter la vision de l\'IA au Cameroun.',
