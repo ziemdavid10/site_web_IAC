@@ -1,13 +1,10 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   LuCheck, LuX, LuFileText, LuCalendarClock, LuMail, LuPhone, LuMapPin, LuGlobe,
-  LuBadgeCheck, LuLock, LuSend, LuBookOpen, LuTarget, LuUsers,
+  LuBadgeCheck, LuLock, LuSend, LuExternalLink, LuBookOpen, LuTarget, LuUsers,
 } from 'react-icons/lu';
-import Modal from '../ui/Modal';
-import CatalogueForm from './CatalogueForm';
 import {
-  getCallStatus, SECRETARIAT, specificObjectives, expectedResults, candidateProfiles, domains,
+  getCallStatus, CATALOGUE_FORM_URL, SECRETARIAT, specificObjectives, expectedResults, candidateProfiles, domains,
   exclusions, requiredDocuments, sheetContent, sheetFormat, validationSteps, scoringGrid,
   benefits, timeline, commitments,
 } from './catalogueData';
@@ -35,21 +32,26 @@ const statusLabels = {
 };
 
 const Catalogue = () => {
-  const [formOpen, setFormOpen] = useState(false);
   const status = getCallStatus();
   const labels = statusLabels[status];
   const canApply = status === 'open';
 
-  const applyButton = (className = "") => (
-    <button
-      type="button"
+  // Le dépôt des candidatures se fait sur le formulaire Google officiel
+  const applyButton = (className = '') => (canApply ? (
+    <a
+      href={CATALOGUE_FORM_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className={`catalogue__cta ${className}`}
-      onClick={() => setFormOpen(true)}
-      disabled={!canApply}
     >
+      <LuSend aria-hidden /> {labels.cta} <LuExternalLink aria-hidden className="catalogue__cta-ext" />
+      <span className="sr-only"> (nouvel onglet)</span>
+    </a>
+  ) : (
+    <button type="button" className={`catalogue__cta ${className}`} disabled>
       <LuSend aria-hidden /> {labels.cta}
     </button>
-  );
+  ));
 
   return (
     <div className="catalogue">
@@ -182,7 +184,7 @@ const Catalogue = () => {
         <SectionHead
           tag="Dossier"
           title="Constituer votre dossier de candidature"
-          intro="Toutes les pièces sont à transmettre exclusivement via le formulaire en ligne."
+          intro="Toutes les pièces sont à transmettre exclusivement via le formulaire officiel en ligne (Google Forms)."
         />
         <div className="catalogue__dossier">
           <motion.div className="catalogue__card" {...reveal}>
@@ -324,7 +326,9 @@ const Catalogue = () => {
         <motion.div className="catalogue__apply-inner" {...reveal}>
           <h2>Candidater</h2>
           <p>
-            Le dossier complet doit être transmis via le formulaire en ligne au plus tard le{' '}
+            Le dossier complet doit être transmis via le{' '}
+            <a href={CATALOGUE_FORM_URL} target="_blank" rel="noopener noreferrer">formulaire officiel en ligne</a>
+            {' '}au plus tard le{' '}
             <strong>28 février 2027 à 23 h 59</strong>. Aucun dossier transmis par courriel, sur support
             physique ou hors délai ne sera examiné.
           </p>
@@ -350,16 +354,6 @@ const Catalogue = () => {
         </motion.div>
       </section>
 
-      <Modal
-        open={formOpen}
-        onClose={() => setFormOpen(false)}
-        title="Catalogue national des acteurs de l'IA"
-        subtitle="Formulaire officiel de candidature"
-        icon={LuFileText}
-        size="lg"
-      >
-        <CatalogueForm />
-      </Modal>
     </div>
   );
 };

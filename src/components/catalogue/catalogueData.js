@@ -12,6 +12,9 @@ import {
 export const CALL_OPENS_AT = new Date('2026-11-27T00:00:00+01:00');
 export const CALL_CLOSES_AT = new Date('2027-02-28T23:59:59+01:00');
 
+// Formulaire officiel de dépôt des candidatures (Google Forms)
+export const CATALOGUE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdyu8e2Sqf5_RmOg_abyQYEQ18-4Q46kXVyc-H1VJ9riUBULw/viewform';
+
 export const getCallStatus = (now = new Date()) => {
   if (now < CALL_OPENS_AT) return 'upcoming';
   if (now > CALL_CLOSES_AT) return 'closed';
@@ -148,13 +151,3 @@ export const commitments = [
   'Accepter pleinement les Termes de Référence du seul fait de sa participation.',
 ];
 
-// Options du formulaire
-export const domainOptions = domains.map((d) => d.title);
-export const availabilityOptions = ['Missions d\'expertise', 'Collaborations', 'Mentorat', 'Conférences', 'Formation'];
-export const publishedContactOptions = ['Courriel', 'Téléphone', 'Site web', 'LinkedIn'];
-export const experienceOptions = [
-  'Moins de 2 ans (avec production attestée)',
-  '2 à 5 ans',
-  '5 à 10 ans',
-  'Plus de 10 ans',
-];
